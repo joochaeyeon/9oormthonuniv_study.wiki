@@ -16,7 +16,7 @@
 - `Controller` : 웹 MVC의 controller 역할
 - `Service` : 핵심 비니지스 로직 구현
 - `Repository` : 데이터베이스에 접근, 도메인 객체를 DB에 저장하고 관리
-- `Domain(=entity)` : 비지니스 도메인 “객체”
+- `Domain(=Entity)` : 비지니스 도메인 “객체”
  ex) 회원, 주문 쿠폰 등 주로 데이터베이스에 저장하고 관리됨 <br/><br/><br/>
 
 
@@ -24,12 +24,12 @@
 **`JSON format`** 으로 client에게 내려주는 것 -> 서버끼리 통신할때
 
 `@ResponseBody`: body부에 해당 내용을 직접 넣어주겠다는 것으로 API에서 필수
-1. string일 경우: StringConverter
+1. string일 경우: `StringConverter`
 
 ![image](https://github.com/user-attachments/assets/d0820ca2-03a2-4465-8b76-f30f792ef8ea)
 <br/>
 
-2. 객체일 경우: JsonConverter
+2. 객체일 경우: `JsonConverter`
 
 ![image](https://github.com/user-attachments/assets/e6301f66-89bb-4233-b35c-2f9ead1736fc)
 
@@ -70,7 +70,7 @@
 
 `import org.junit.jupiter.api.AfterEach;`
 
-`@AfterEach` annotation은 callback메소드라고 보면 된다. 
+`@AfterEach` annotation은 **callback 메소드** 라고 보면 된다. 
 
 **즉, TestCase 메소드의 순서를 상관없게 만든다.**
 
@@ -86,7 +86,6 @@ public void clearStore(){ // TestCase에서 사용하기위해
         store.clear();
     }
 ```
-
 
 
 
