@@ -94,10 +94,125 @@ AppConfig처럼 객체를 생성하고 관리하면서 의존관계를 연결해
 
 
 
+<br/><br/><br/>
+
+# Spring에 대해
+## 스프링 컨테이너
+- `ApplicationContext`를 스프링 컨테이너라 한다.
+- `ApplicationContext`는 인터페이스이다. → 다형성이 적용되어있음
+   - `AnnotationConfigApplicationContext`는 인터페이스의 구현체이다.
+- 스프링 컨테이너는 **`@Configuration`** 이 붙은 `AppConfig`를 설정 정보로 사용한다. 
+  - **`@Bean`** 이라 적힌 메서드를 모두 호출해서 반환된 객체를 스프링 컨테이너에 등록하고 , 등록된 객체를 **스프링 빈** 이라 한다.
+
+``` java
+//스프링 컨테이너 생성
+ApplicationContext applicationContext = new AnnotationConfigApplicationContext(AppCofig.class);
+```
+
+``` java
+// 스프링 컨테이너에서 꺼낼때는 이름과 반환 타입을 적어줘야 한다. 
+MemberService memberService = 
+applicationContext.getBean("memberService", MemberService.class);
+```
+
+💡**Point** 
+ **스프링 컨테이너를 부를때 BeanFactory, ApplicationContext 를 구분해서 이야기한다.**
+
+``` 
+1. BeanFactory
+- 빈을 생성하고 의존관계를 설정하는 기능을 담당하는 가장 기본적인 IoC 컨테이너이자 클래스를 말한다.
+- on-demand 방식 즉, 빈을 사용할때 빈을 로딩시켜준다.
+
+2. ApplicationContext
+- ApplicationContext는 BeanFactory를 구현하고 있어 BeanFactory의 확장된 버전이라고 생각
+- ApplicationContext는 런타임 실행 시, 모든 빈을 로딩시키는 Eager loading 방식
+- 스프링의 IoC 컨테이너는 ApplicationContext를 말한다.
+
+💡 참고로 '빈 팩토리(BeanFactory)'라고 말할 때는 빈을 생성하고 관계를 설정하는 IoC의 기본 기능에 초점을 맞춘 것이고, 
+'애플리케이션 컨텍스트(ApplicationContext)'는 별도의 정보를 참고해서 빈의 생성, 관계설정등의 제어를 총괄하는 것에 초점을 맞춘 것이다.
+``` 
+
+<br/><br/>
+
+## 스프링 빈
+- 빈은 항상 **다른 이름** 을 부여해야 한다. 
+- 스프링빈 조회 - 기본
+  - 스프링 컨테이너에서 스프링 빈을 찾는 가장 기본적인 조회방법
+  - `ac.getBean(빈이름, 타입)`
+  - `ac.getBean(타입)`
+  → 조회대상 스프링 빈이 없으면 예외발생 : NoSuchBeanDefinitionException <br/>
+
+- 스프링빈 조회 - 상속
+  - 부모타입으로 조회하면, 자식 타입도 **함께 조회** 한다. 그래서 모든 자바 객체의 최고 부모인 `Object` 타입으로 조회하면, **모든 스프링 빈을 조회** 한다.
+     
+    ![image](https://github.com/user-attachments/assets/70a4d0d8-1187-49c3-94cf-631202f1434a)
+    - `BeanFactory`
+       - 스프링 컨테이너의 **최상위 인터페이스**
+       - 스프링 빈을 관리하고 **조회하는 역할**을 담당
+       - `getBean()` 을 제공 <br/>
+
+    - `ApplicationContext`
+       - BeanFactory 기능을 **모두 상속받아서 제공**
+       - 빈을 관리하고 검색하는 기능을 BeanFactory가 제공해줌
+       - 애플리케이션을 개발할 때는 빈은 관리하고 조회하는 기능은 물론이고 수많은 부가 기능이 필요하다.
+
+<br/><br/><br/>
+
+## 싱글톤 컨테이너
+- 스프링없는 순수한 DI 컨테이너인 AppConfig는 요청할 때마다 객체를 새로 생성 
+  -> 메모리 낭비가 심하다
+- 싱글톤 컨테이너의 해결방안은 해당 객체가 딱 1개만 생성되고 공유하도록 설계하는 **싱글톤 패턴**
+
 <br/><br/>
 
 
+## 싱글톤 패턴
+**클래스가 인스턴스가 딱 1개만 생성되는 것을 보장하는 디자인 패턴**
+- `private 생성자`를 사용해서 외부에서 임의로 `new 키워드`를 사용하지 못하도록 막아야 한다.
+- 스프링 컨테이너를 사용하면 스프링 컨테이너가 객체를 싱글톤으로 만들어서 관리한다! <br/>
 
+``` java
+public class SingletonService {
+
+    //1.static 영역에 객체를 딱 1개만 생성해둔다.
+    //private static으로 하면 클래스 하나만 생성되게 함.
+    private static final SingletonService instance = new SingletonService();
+
+    //2.public으로 열어서 
+    //객체 인스턴스가 필요하면 이 static 메서드를 통해서만 조회하도록 허용한다.
+    public static SingletonService getInstance(){
+        return instance;
+    }
+
+    //3.생성자를 private으로 선언해서 외부에서 new 키워드를 사용한 객체 생성을 못하게 막는다.
+    private SingletonService() {//생성을 막아버림
+    }
+    
+    public void logic(){
+        System.out.println("싱글톤 객체 로직 호출");
+    }
+}
+```
+
+📍 **코드설명**
+1. `static`영역에서 객체 instance를 미리 하나 생성해서 올려둔다.
+     → `static` 으로 해둠으로 클래스 영역으로 올리는 것이기에 **하나만 존재**하게 만듦
+2. 이 객체 인스턴스가 필요하면 오직 `getInstance( )` 메서드를 통해서만 조회할 수 있다. 이 메서드를 호출하면 항상 같은 인스턴스를 반환
+3. 딱 1개의 객체 인스턴스만 존재해야하므로 생성자 `private`으로 막아서 혹시라도 외부에서 `new` 키워드로 객체 인스턴스가 생성되는 것을 막는다.<br/><br/>
+
+
+### 싱글톤 컨테이너 단점
+- 의존관계상 클라이언트가 구체 클래스에 의존 → **DIP를 위반**
+- 클라이언트가 구체 클래스에 의존해서 OCP원칙을 위반할 가능성이 높다.
+- 내부 속성을 변경하거나 초기화하기 어렵다.
+- `private` 생성자이기에 자식 클래스를 만들기 어렵다.
+- **안티패턴** 으로 불리기도도 한다.
+  - 안티패턴이란? 실제 많이 사용되는 패턴이지만 비효율적이거나 비생산적인 패턴을 의
+
+<br/><br/>
+
+## 스프링 컨테이너
+**`스프링 컨테이너는 싱글톤 패턴의 문제점을 해결하면서, 객체 인스턴스를 싱글톤(1개만 생성)으로 관리한다.`**
 
 
 <br/><br/><br/>
