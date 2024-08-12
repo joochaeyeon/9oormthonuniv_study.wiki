@@ -34,7 +34,7 @@
 
 
 ## API란?
-**`JSON format`** 으로 client에게 내려주는 것 -> 서버끼리 통신할때
+`JSON format` 으로 client에게 내려주는 것 -> 서버끼리 통신할때
 
 `@ResponseBody`: body부에 해당 내용을 직접 넣어주겠다는 것으로 API에서 필수
 1. string일 경우: `StringConverter`
