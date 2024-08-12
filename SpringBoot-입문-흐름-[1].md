@@ -49,7 +49,7 @@
 <br/><br/><br/>
 
 ## TestCase 작성하기 **`[Ctrl + Shift + T]`**
-** main과 동일하게 test에도 테스트하고자하는 repository 코드를 작성한다.**
+**main과 동일하게 test에도 테스트하고자하는 repository 코드를 작성한다.**
 
 이때 `@Test` annotation 이용 ⇒  `import org.junit.jupiter.api.Test;`
 
