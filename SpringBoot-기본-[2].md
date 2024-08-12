@@ -72,15 +72,24 @@
   - 클래스가 사용하는 import 코드만 보고 의존관계를 쉽게 판단할 수 있다. -> 애플리케이션을 실행하지 않아도 분석 가능<br/>
 
 - 동적인 클래스 의존관계
-  - 애플리케이션 **실행 시점(컴파일)**에 실제 생성된 객체 인스턴스의 참조가 연결된 의존 관계
-  - 
+  - **애플리케이션 실행 시점(컴파일)** 에 실제 생성된 객체 인스턴스의 참조가 연결된 의존 관계
+ 
+💡**Point** 
+- 정적인 클래스 의존관계는 변경하지 않고, 동적인 객체 인스턴스 의존관계를 쉽게 변경할 수 있다. <br/><br/>
   
 
+## Ioc 컨테이너, DI 컨테이너
+AppConfig처럼 객체를 생성하고 관리하면서 의존관계를 연결해주는 것을  **Ioc 컨테이너** 또는 **DI컨테이너** 라고 한다.
 
-
-
-
-
+``` java
+ @Bean
+    public OrderService orderService(){//OrderService역할
+        System.out.println("call AppConfig.orderService");
+        return new OrderServiceImpl(memberRepository(), discountPolicy());
+        //memberRepository랑 discountPolicy를 누가 넣어주는 거냐? AppConfig가 넣어주는 거임
+        //이런걸 'DI 컨테이너' 라고 한다.
+    }
+```
 
 
 
