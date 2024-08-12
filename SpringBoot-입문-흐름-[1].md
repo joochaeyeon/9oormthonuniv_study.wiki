@@ -7,7 +7,19 @@
 - 템플릿 엔진이란?  HTML을 동적으로 바꿔서 내리는 것
 - 렌더링이란?  서버로부터 HTML 파일을 받아 브라우저에 뿌려주는 과정
 
-`Controller`: 비지니스 로직, **서버**와 관련된 것 <br/><br/><br/>
+`Controller`: 비지니스 로직, **서버**와 관련된 것
+
+``` java
+    @GetMapping("hello-mvc")
+    public String helloMvc (@RequestParam("name") String name, Model model){
+        model.addAttribute("name",name);
+        return "hello-template";
+    }
+}
+```
+ <br/><br/><br/>
+
+// 요청 => http://localhost:8080/hello-mvc?name=spring!!!!
 
 
 ## 계층형 구조
