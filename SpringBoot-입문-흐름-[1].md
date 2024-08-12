@@ -10,6 +10,7 @@
 `Controller`: 비지니스 로직, **서버**와 관련된 것
 
 ``` java
+// 요청 => http://localhost:8080/hello-mvc?name=spring
     @GetMapping("hello-mvc")
     public String helloMvc (@RequestParam("name") String name, Model model){
         model.addAttribute("name",name);
