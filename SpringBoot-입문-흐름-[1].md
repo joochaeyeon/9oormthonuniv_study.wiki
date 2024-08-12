@@ -53,7 +53,7 @@
 
 이때 `@Test` annotation 이용 ⇒  `import org.junit.jupiter.api.Test;`
 
-**  TestCase는 [given, when, then] 형식으로 작성하기 **
+TestCase는 **[given, when, then] 형식** 으로 작성하기
 
 
 ```java
