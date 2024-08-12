@@ -11,6 +11,7 @@
 
 ``` java
 // 요청 => http://localhost:8080/hello-mvc?name=spring
+
     @GetMapping("hello-mvc")
     public String helloMvc (@RequestParam("name") String name, Model model){
         model.addAttribute("name",name);
@@ -20,7 +21,6 @@
 ```
  <br/><br/><br/>
 
-// 요청 => http://localhost:8080/hello-mvc?name=spring!!!!
 
 
 ## 계층형 구조
