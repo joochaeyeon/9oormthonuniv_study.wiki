@@ -95,6 +95,7 @@ TestCase는 **[given, when, then] 형식** 으로 작성하기
         repository.clearStore();
 
     }
+
 //MemoryMemberRepository
 public void clearStore(){ // TestCase에서 사용하기위해
         store.clear();
