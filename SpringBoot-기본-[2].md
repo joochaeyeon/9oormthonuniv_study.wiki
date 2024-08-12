@@ -24,7 +24,7 @@
 `좋은 객체 지향 설계의 5가지 원칙`
 - SRP: 단일 책임 원칙(single responsibility principle)
   - 한 클래스는 하나의 책임만 가져야 한다.
-  - 중요한 기준은 변경이다. 변경이 있을 때 파급 효과가 적으면 단일 책임 원칙을 잘 따른 것 <br/><br/>
+  - 중요한 기준은 **변경**이다. **변경이 있을 때 파급 효과가 적으면** 단일 책임 원칙을 잘 따른 것 <br/><br/>
 
 - OCP: 개방-폐쇄 원칙 (Open/closed principle)
   - 소프트웨어 요소는 확장에는 열려 있으나 변경에는 닫혀있어야 한다.
@@ -36,8 +36,14 @@
 - ISP: 인터페이스 분리 원칙 (Interface segregation principle)
   - 특정 클라이언트를 위한 인터페이스 여러 개가 범용 인터페이스 하나보다 낫다.
   - ex) 자동차 인터페이스 -> 운전 인터페이스, 정비 인터페이스로 분리
-  - **인터페이스가 명확해지고, 대체 가능성이 높아진다.**
+  - **인터페이스가 명확해지고, 대체 가능성이 높아진다.** <br/><br/>
 
+- DIP: 의존관계 역전 원칙 (Dependency inversion principle)
+  - ` “추상화에 의존해야지, 구체화에 의존하면 안된다.” `
+  - 즉, **구현 클래스에 의존하지 말고, 인터페이스(=역할)에 의존**하라는 뜻 <br/><br/><br/>
+
+
+# Spring 핵심원리 이해
 
 
 
@@ -49,4 +55,8 @@
 <br/><br/><br/>
 
 ## [참고]
+https://www.inflearn.com/users/74366/coursessrsltid=AfmBOopARMNbkr7b_0YTFn3G14Jsib3Hj7En8qWVBWOtznzxbDAeU9Vq
+
+
+
 
