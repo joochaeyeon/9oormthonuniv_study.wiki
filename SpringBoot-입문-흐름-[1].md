@@ -29,7 +29,7 @@
 - `Controller` : 웹 MVC의 controller 역할
 - `Service` : 핵심 비니지스 로직 구현
 - `Repository` : 데이터베이스에 접근, 도메인 객체를 DB에 저장하고 관리
-- `Domain(=Entity)` : 비지니스 도메인 “객체”
+- `Domain(=Entity)` : 비지니스 도메인 “객체” <br/>
  ex) 회원, 주문 쿠폰 등 주로 데이터베이스에 저장하고 관리됨 <br/><br/><br/>
 
 
