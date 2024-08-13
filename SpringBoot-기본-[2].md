@@ -107,7 +107,8 @@ AppConfig처럼 객체를 생성하고 관리하면서 의존관계를 연결해
 - `ApplicationContext`는 인터페이스이다. → 다형성이 적용되어있음
    - `AnnotationConfigApplicationContext`는 인터페이스의 구현체이다.
 - 스프링 컨테이너는 **`@Configuration`** 이 붙은 `AppConfig`를 설정 정보로 사용한다. 
-  - **`@Bean`** 이라 적힌 메서드를 모두 호출해서 반환된 객체를 스프링 컨테이너에 등록하고 , 등록된 객체를 **스프링 빈** 이라 한다.
+  - **`@Bean`** 이라 적힌 메서드를 모두 호출해서 반환된 객체를 스프링 컨테이너에 등록하고 , 등록된 객체를 **스프링 빈** 이라 한다. <br/>
+  -> 스프링 컨테이너에 객체를 스프링 빈으로 등록하고 스프링 컨테이너에서 스프링 빈을 찾아서 사용하도록 하는 것 <br/>
 
 ``` java
 //스프링 컨테이너 생성
@@ -119,6 +120,7 @@ ApplicationContext applicationContext = new AnnotationConfigApplicationContext(A
 MemberService memberService = 
 applicationContext.getBean("memberService", MemberService.class);
 ```
+<br/>
 
 💡**Point** 
  **스프링 컨테이너를 부를때 BeanFactory, ApplicationContext 를 구분해서 이야기한다.**
@@ -126,11 +128,11 @@ applicationContext.getBean("memberService", MemberService.class);
 ``` 
 1. BeanFactory
 - 빈을 생성하고 의존관계를 설정하는 기능을 담당하는 가장 기본적인 IoC 컨테이너이자 클래스를 말한다.
-- on-demand 방식 즉, 빈을 사용할때 빈을 로딩시켜준다.
+- **on-demand 방식** 즉, 빈을 사용할때 빈을 로딩시켜준다.
 
 2. ApplicationContext
-- ApplicationContext는 BeanFactory를 구현하고 있어 BeanFactory의 확장된 버전이라고 생각
-- ApplicationContext는 런타임 실행 시, 모든 빈을 로딩시키는 Eager loading 방식
+- ApplicationContext는 BeanFactory를 구현하고 있어 **BeanFactory의 확장된 버전**이라고 생각
+- ApplicationContext는 런타임 실행 시, 모든 빈을 로딩시키는 **Eager loading 방식**
 - 스프링의 IoC 컨테이너는 ApplicationContext를 말한다.
 
 💡 참고로 '빈 팩토리(BeanFactory)'라고 말할 때는 빈을 생성하고 관계를 설정하는 IoC의 기본 기능에 초점을 맞춘 것이고, 
