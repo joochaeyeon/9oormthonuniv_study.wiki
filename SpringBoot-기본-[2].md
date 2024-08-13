@@ -249,7 +249,7 @@ public class SingletonService {
 - 만약 설정 정보를 등록하고 싶지 않다면 `excludeFilters`를 이용해서 등록에서 제외시키면 된다.
   ✔️ 컴포넌트 스캔 대상을 추가로 지정하고 싶다면 `includeFilters` 사용 <br/><br/>
 
-## 컴포넌트 스캔 기본 대상
+### 컴포넌트 스캔 기본 대상
 - `@Component` : 컴포넌트 스캔에서 사용
 - `@Controller`  : 스프링 MVC 컨트롤러에서 사용
 - `@Service` : 스프링 비지니스 로직에서 사용
