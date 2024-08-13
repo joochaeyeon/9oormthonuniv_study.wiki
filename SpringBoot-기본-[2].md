@@ -128,15 +128,15 @@ applicationContext.getBean("memberService", MemberService.class);
 ``` 
 1. BeanFactory
 - 빈을 생성하고 의존관계를 설정하는 기능을 담당하는 가장 기본적인 IoC 컨테이너이자 클래스를 말한다.
-- **on-demand 방식** 즉, 빈을 사용할때 빈을 로딩시켜준다.
+- on-demand 방식 즉, 빈을 사용할때 빈을 로딩시켜준다.
 
 2. ApplicationContext
-- ApplicationContext는 BeanFactory를 구현하고 있어 **BeanFactory의 확장된 버전**이라고 생각
-- ApplicationContext는 런타임 실행 시, 모든 빈을 로딩시키는 **Eager loading 방식**
+- ApplicationContext는 BeanFactory를 구현하고 있어 BeanFactory의 확장된 버전이라고 생각
+- ApplicationContext는 런타임 실행 시, 모든 빈을 로딩시키는 Eager loading 방식
 - 스프링의 IoC 컨테이너는 ApplicationContext를 말한다.
 
-💡 참고로 '빈 팩토리(BeanFactory)'라고 말할 때는 빈을 생성하고 관계를 설정하는 IoC의 기본 기능에 초점을 맞춘 것이고, 
-'애플리케이션 컨텍스트(ApplicationContext)'는 별도의 정보를 참고해서 빈의 생성, 관계설정등의 제어를 총괄하는 것에 초점을 맞춘 것이다.
+💡 참고로 'BeanFactory'라고 말할 때는 빈을 생성하고 관계를 설정하는 IoC의 기본 기능에 초점을 맞춘 것이고, 
+'ApplicationContext'는 별도의 정보를 참고해서 빈의 생성, 관계 설정 등의 제어를 총괄하는 것에 초점을 맞춘 것이다.
 ``` 
 
 <br/><br/>
@@ -147,7 +147,7 @@ applicationContext.getBean("memberService", MemberService.class);
   - 스프링 컨테이너에서 스프링 빈을 찾는 가장 기본적인 조회방법
   - `ac.getBean(빈이름, 타입)`
   - `ac.getBean(타입)`
-  → 조회대상 스프링 빈이 없으면 예외발생 : NoSuchBeanDefinitionException <br/>
+  → 조회대상 스프링 빈이 없으면 예외발생 : `NoSuchBeanDefinitionException` <br/>
 
 - 스프링빈 조회 - 상속
   - 부모타입으로 조회하면, 자식 타입도 **함께 조회** 한다. 그래서 모든 자바 객체의 최고 부모인 `Object` 타입으로 조회하면, **모든 스프링 빈을 조회** 한다.
@@ -161,12 +161,12 @@ applicationContext.getBean("memberService", MemberService.class);
     - `ApplicationContext`
        - BeanFactory 기능을 **모두 상속받아서 제공**
        - 빈을 관리하고 검색하는 기능을 BeanFactory가 제공해줌
-       - 애플리케이션을 개발할 때는 빈은 관리하고 조회하는 기능은 물론이고 수많은 부가 기능이 필요하다.
+       - **빈을 관리하고 조회하는 기능 + 편리한 부가 기능 제공**
 
 <br/><br/><br/>
 
-## 싱글톤 컨테이너
-- 스프링없는 순수한 DI 컨테이너인 AppConfig는 요청할 때마다 객체를 새로 생성 
+## 스프링 컨테이너
+- 스프링없는 순수한 DI 컨테이너인 AppConfig는 요청할 때마다 객체를 새로 생성 <br/>
   -> 메모리 낭비가 심하다
 - 싱글톤 컨테이너의 해결방안은 해당 객체가 딱 1개만 생성되고 공유하도록 설계하는 **싱글톤 패턴**
 
@@ -175,7 +175,7 @@ applicationContext.getBean("memberService", MemberService.class);
 
 ## 싱글톤 패턴
 **클래스가 인스턴스가 딱 1개만 생성되는 것을 보장하는 디자인 패턴**
-- `private 생성자`를 사용해서 외부에서 임의로 `new 키워드`를 사용하지 못하도록 막아야 한다.
+- `private 생성자`를 사용해서 외부에서 임의로 `new 키워드`를 사용하지 못하도록 막아 객체 인스턴스가 1개만 생성되도록 한다.
 - 스프링 컨테이너를 사용하면 스프링 컨테이너가 객체를 싱글톤으로 만들어서 관리한다! <br/>
 
 ``` java
@@ -214,7 +214,7 @@ public class SingletonService {
 - 내부 속성을 변경하거나 초기화하기 어렵다.
 - `private` 생성자이기에 자식 클래스를 만들기 어렵다.
 - **안티패턴** 으로 불리기도도 한다.
-  - 안티패턴이란? 실제 많이 사용되는 패턴이지만 비효율적이거나 비생산적인 패턴을 의
+  - 안티패턴이란? 실제 많이 사용되는 패턴이지만 비효율적이거나 비생산적인 패턴을 의미
 
 <br/><br/>
 
@@ -222,6 +222,7 @@ public class SingletonService {
 **`"스프링 컨테이너"는 싱글톤 패턴의 문제점을 해결하면서, 객체 인스턴스를 싱글톤(1개만 생성)으로 관리한다.`**
 
 - 스프링 컨테이너는 싱글턴 패턴을 적용하지 않아도, 객체 인스턴스를 싱글톤으로 관리한다.
+✔️ 스프링 컨테이너는 싱글톤 컨테이너 역할을 하는데 싱글톤 객체를 생성하고 관리하는 기능을 **싱글톤 레지스트리**라 한다.
 
 <br/><br/>
 ### 싱글톤 방식의 주의점
