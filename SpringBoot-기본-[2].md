@@ -244,10 +244,17 @@ public class SingletonService {
 <br/><br/>
 
 ## 컴포넌트 스캔
-[사용방법] 
-- `@ComponentScan`을 설정정보에 붙여주면 된다.
+- [사용방법] : `@ComponentScan`을 설정정보에 붙여주면 된다. / **구현체** 에 붙여주는 어노테이션
 - ComponentScan을 사용하면 `@Comfiguration`이 붙은 설정 정보도 자동으로 등록된다. 
 - 만약 설정 정보를 등록하고 싶지 않다면 `excludeFilters`를 이용해서 등록에서 제외시키면 된다.
+  ✔️ 컴포넌트 스캔 대상을 추가로 지정하고 싶다면 `includeFilters` 사용 <br/><br/>
+
+## 컴포넌트 스캔 기본 대상
+- `@Component` : 컴포넌트 스캔에서 사용
+- `@Controller`  : 스프링 MVC 컨트롤러에서 사용
+- `@Service` : 스프링 비지니스 로직에서 사용
+- `@Repository` : 스프링 데이터 접근 계층에서 사용, 데이터 계층의 예외를 스프링 예외로 변환해준다.
+- `@Configuration` : 스프링 설정 정보에서 사용
 
 
 
