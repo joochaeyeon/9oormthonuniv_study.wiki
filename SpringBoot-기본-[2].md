@@ -256,6 +256,16 @@ public class SingletonService {
 - `@Repository` : 스프링 데이터 접근 계층에서 사용, 데이터 계층의 예외를 스프링 예외로 변환해준다.
 - `@Configuration` : 스프링 설정 정보에서 사용
 
+<br/><br/><br/>
+
+
+## 의존관계 자동 주입 -> [다음 스터디 시간]
+
+
+
+
+
+
 
 
 <br/><br/><br/>
